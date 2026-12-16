@@ -123,16 +123,22 @@ This repository contains:
 
 ```mermaid
 flowchart LR
-    A[Message<br/>tone, mic, text, .wav] --> B[Modulator<br/>DSB-TC / DSB-SC / SSB / NBFM / WBFM]
-    B --> C[Shift to digital IF<br/>48 or 120 kHz]
-    C --> D[Resample to 8 MS/s]
-    D --> E[HackRF One<br/>915 MHz]
-    E -. over the air .-> F[USRP B210<br/>914.986 MHz]
-    F --> G[Frequency Xlating FIR<br/>select IF, decimate]
-    G --> H[Demodulator<br/>envelope / Costas / SSB / FM]
-    H --> I[DC block, LPF,<br/>audio gain]
-    I --> J[Speaker 48 kHz]
-    I --> K[SNR meter<br/>in the app]
+    subgraph TX["Transmitter PC"]
+        direction TB
+        A["Message<br/>tone, mic, text, .wav"] --> B["Modulator<br/>DSB-TC / DSB-SC / SSB / NBFM / WBFM"]
+        B --> C["Shift to digital IF<br/>48 or 120 kHz"]
+        C --> D["Resample to 8 MS/s"]
+        D --> E["HackRF One<br/>915 MHz"]
+    end
+    subgraph RX["Receiver PC"]
+        direction TB
+        F["USRP B210<br/>914.986 MHz"] --> G["Frequency Xlating FIR<br/>select IF, decimate"]
+        G --> H["Demodulator<br/>envelope / Costas / SSB / FM"]
+        H --> I["DC block, LPF, audio gain"]
+        I --> J["Speaker, 48 kHz"]
+        I --> K["SNR meter in the app"]
+    end
+    E -. "over the air" .-> F
 ```
 
 1. The message is a 1 kHz sine, the microphone at 48 kHz, text turned into speech or Morse, or a `.wav` file.
