@@ -138,7 +138,7 @@ flowchart LR
         I --> J["Speaker, 48 kHz"]
         I --> K["SNR meter in the app"]
     end
-    E -. "over the air" .-> F
+    TX -. "over the air, 915 MHz" .-> RX
 ```
 
 1. The message is a 1 kHz sine, the microphone at 48 kHz, text turned into speech or Morse, or a `.wav` file.
